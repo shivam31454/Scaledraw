@@ -162,7 +162,12 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({ roomCode }) 
     ctx.restore();
   }, [elements, currentElement, selectedElementIds, panX, panY, zoom]);
 
-  // Adjust canvas size for high-DPI displays
+  const drawRef = useRef(draw);
+  useEffect(() => {
+    drawRef.current = draw;
+  }, [draw]);
+
+  // Adjust canvas size for high-DPI displays only when the window actually resizes
   useEffect(() => {
     const handleResize = () => {
       const canvas = canvasRef.current;
@@ -172,13 +177,13 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({ roomCode }) 
       canvas.height = window.innerHeight * dpr;
       canvas.style.width = `${window.innerWidth}px`;
       canvas.style.height = `${window.innerHeight}px`;
-      draw();
+      drawRef.current();
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [draw]);
+  }, []);
 
   useEffect(() => {
     draw();

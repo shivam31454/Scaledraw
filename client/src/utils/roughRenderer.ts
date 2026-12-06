@@ -1,5 +1,20 @@
 import rough from 'roughjs';
-import { CanvasElement, Point } from '../types';
+import { CanvasElement } from '../types';
+
+const imageCache = new Map<string, HTMLImageElement>();
+
+/**
+ * Deterministic positive integer seed derived from element ID so Rough.js
+ * produces identical hand-drawn jitter across every canvas redraw.
+ */
+const getElementSeed = (id: string): number => {
+  let hash = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    hash ^= id.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash & 0x7fffffff) || 1;
+};
 
 export const renderElementToCanvas = (
   ctx: CanvasRenderingContext2D,
@@ -19,6 +34,7 @@ export const renderElementToCanvas = (
   }
 
   const roughOptions: any = {
+    seed: getElementSeed(element.id),
     stroke: element.strokeColor,
     strokeWidth: element.strokeWidth,
     roughness: element.roughness ?? 1,
@@ -117,13 +133,18 @@ export const renderElementToCanvas = (
 
     case 'image': {
       if (element.imageUrl) {
-        const img = new Image();
-        img.src = element.imageUrl;
-        if (img.complete) {
+        let img = imageCache.get(element.imageUrl);
+        if (!img) {
+          img = new Image();
+          img.src = element.imageUrl;
+          imageCache.set(element.imageUrl, img);
+        }
+        if (img.complete && img.naturalWidth > 0) {
           ctx.drawImage(img, x, y, width, height);
         } else {
-          img.onload = () => {
-            ctx.drawImage(img, x, y, width, height);
+          const cachedImg = img;
+          cachedImg.onload = () => {
+            ctx.drawImage(cachedImg, x, y, width, height);
           };
         }
       }
