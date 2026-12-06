@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased select-none overflow-hidden m-0 p-0 text-slate-800 bg-[#fdfbf7];
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Custom hand-drawn text font */
+.font-hand {
+  font-family: 'Caveat', 'Kalam', cursive, sans-serif;
+}
+
+/* Custom Scrollbar for Chat & Dashboards */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Subtle dot grid pattern for the canvas */
+.canvas-grid-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+}
+
+.canvas-grid-dots-dark {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+}
