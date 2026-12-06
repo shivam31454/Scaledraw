@@ -34,7 +34,8 @@ const corsOriginHandler = (
   const normalizedOrigin = origin.replace(/\/$/, '');
   if (
     allowedOrigins.includes(normalizedOrigin) ||
-    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalizedOrigin)
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalizedOrigin) ||
+    /^https:\/\/scal[ei]draw(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(normalizedOrigin)
   ) {
     return callback(null, true);
   }
